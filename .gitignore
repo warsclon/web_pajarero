@@ -1,1 +1,4 @@
 web.zip
+
+.wrangler/
+node_modules/

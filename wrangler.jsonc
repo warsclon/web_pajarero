@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "web-pajarero",
+  "compatibility_date": "2026-12-17",
+  // Without this, a deploy could re-enable the public workers.dev URL.
+  "workers_dev": false,
+  // Only public/ is published; docs and unused photos stay in the repo root.
+  "assets": { "directory": "./public" },
+  // The apex needs its own route: "*.cdmpajarero.com/*" only matches subdomains.
+  "routes": [
+    { "pattern": "cdmpajarero.com/*", "zone_name": "cdmpajarero.com" },
+    { "pattern": "*.cdmpajarero.com/*", "zone_name": "cdmpajarero.com" }
+  ]
+}
